@@ -35,8 +35,9 @@ public interface AiUsageLogRepository extends JpaRepository<AiUsageLog, Long> {
     // Get recent usage for a user
     List<AiUsageLog> findByUserIdOrderByTimestampDesc(Long userId, Pageable pageable);
 
-    // Get recent usage for all users (admin dashboard)
-    List<AiUsageLog> findAllByOrderByTimestampDesc(Pageable pageable);
+    // Get recent usage for all users (admin dashboard). id breaks timestamp ties so
+    // offset pages are deterministic and a row can't land on two pages or none.
+    List<AiUsageLog> findAllByOrderByTimestampDescIdDesc(Pageable pageable);
 
     // Count total requests in a time period
     long countByTimestampAfter(LocalDateTime after);

@@ -209,7 +209,7 @@ public class AiUsageService {
      * Get recent AI usage logs (for admin dashboard)
      */
     public List<AiUsageLog> getRecentUsage(int page, int limit) {
-        return aiUsageLogRepository.findAllByOrderByTimestampDesc(PageRequest.of(page, limit));
+        return aiUsageLogRepository.findAllByOrderByTimestampDescIdDesc(PageRequest.of(page, limit));
     }
 
     /**
