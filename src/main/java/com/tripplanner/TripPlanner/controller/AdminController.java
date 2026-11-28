@@ -160,8 +160,10 @@ public class AdminController {
      */
     @GetMapping("/ai-usage/recent")
     public ResponseEntity<List<AiUsageLogDTO>> getRecentAiUsage(
+            @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "100") int limit) {
-        List<AiUsageLogDTO> usage = adminService.getRecentAiUsage(limit);
+        // Clamp: rows hold email/IP/prompt, so an unbounded or negative size must not reach the DB.
+        List<AiUsageLogDTO> usage = adminService.getRecentAiUsage(Math.max(page, 0), Math.min(Math.max(limit, 1), 200));
         return ResponseEntity.ok(usage);
     }
 
@@ -172,7 +174,7 @@ public class AdminController {
     public ResponseEntity<List<AiUserStatsDTO>> getTopAiUsers(
             @RequestParam(defaultValue = "10") int limit,
             @RequestParam(defaultValue = "30") int days) {
-        List<AiUserStatsDTO> topUsers = adminService.getTopAiUsers(limit, days);
+        List<AiUserStatsDTO> topUsers = adminService.getTopAiUsers(Math.min(Math.max(limit, 1), 100), days);
         return ResponseEntity.ok(topUsers);
     }
 

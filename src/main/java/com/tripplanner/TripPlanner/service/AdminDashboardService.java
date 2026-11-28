@@ -204,8 +204,8 @@ public class AdminDashboardService {
      * Get recent AI usage logs
      */
     @Transactional(readOnly = true)
-    public List<AiUsageLogDTO> getRecentAiUsage(int limit) {
-        return aiUsageService.getRecentUsage(limit).stream()
+    public List<AiUsageLogDTO> getRecentAiUsage(int page, int limit) {
+        return aiUsageService.getRecentUsage(page, limit).stream()
                 .map(this::convertToAiUsageLogDTO)
                 .collect(Collectors.toList());
     }
